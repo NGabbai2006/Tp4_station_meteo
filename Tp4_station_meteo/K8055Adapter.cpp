@@ -42,7 +42,7 @@ K8055Adapter::~K8055Adapter()
 
 int K8055Adapter::init()
 {
-	hDLL = LoadLibrary("k8055d");
+	hDLL = LoadLibraryA("k8055d");
 	if (hDLL != NULL)
 	{
 		OpenDevice = (t_func4)GetProcAddress(hDLL, "OpenDevice");

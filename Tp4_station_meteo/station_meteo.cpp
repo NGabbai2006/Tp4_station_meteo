@@ -14,6 +14,7 @@ station_meteo::station_meteo(QObject* parent) : QObject(parent), BDD() {
 
     timerMesure = new QTimer(this);
     QObject::connect(timerMesure, &QTimer::timeout, this, &station_meteo::lireCapteur);
+
 }
 
 //---------------------------------------------------------------------------------------------

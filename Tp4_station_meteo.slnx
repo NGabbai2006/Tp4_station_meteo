@@ -1,6 +1,6 @@
 <Solution>
   <Configurations>
-    <Platform Name="x64" />
+    <Platform Name="x86" />
   </Configurations>
-  <Project Path="Tp4_station_meteo/Tp4_station_meteo.vcxproj" Id="e98d5ead-0be0-40f6-a97a-fe7483f17c6a" />
+  <Project Path="Tp4_station_meteo/Tp4_station_meteo.vcxproj" Id="2f98654a-9f78-49ec-ba9c-94e55c2b0c20" />
 </Solution>

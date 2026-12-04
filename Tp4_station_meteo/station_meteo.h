@@ -1,7 +1,7 @@
 #pragma once
 #include "bdd.h"
 #include <QObject>
-#include "K8055VS/K8055Adapter.h"
+#include "K8055Adapter.h"
 #include <QTimer>
 #include <QDebug>
 
@@ -23,8 +23,7 @@ private:
 	QTimer* timerMesure;
 	bool OpenSM = false;
 	bdd BDD;
-
-	K8055Adapter* carteES = K8055Adapter::getInstance();
+	K8055Adapter* carteES = K8055Adapter::getInstance();;
 
 signals:
 	void tensionMesuree(long valeurBrute, float tension);
