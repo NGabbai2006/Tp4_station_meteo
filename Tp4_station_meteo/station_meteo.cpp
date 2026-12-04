@@ -27,7 +27,8 @@ station_meteo::~station_meteo() {
     timer->stop();
     timerMesure->stop();
     if (OpenSM) {
-        CloseDevice();
+        carteES->CloseDevice();
+        K8055Adapter::freeInstance();
     }
 }
 
@@ -42,7 +43,7 @@ bool station_meteo::LancerPort(long adresse) {
     if (OpenSM) {
         return true;
     }
-    long resultat = OpenDevice(adresse);
+    long resultat = carteES->OpenDevice(adresse);
 	if (resultat < 0) {
 		qDebug() << "Erreur , l'adresse : " << adresse;
         OpenSM = false;
@@ -83,7 +84,7 @@ void station_meteo::StopAcquisition() {
 }
 
 void station_meteo::lireCapteur() {
-    const long valeur = ReadAnalogChannel(1);
+    const long valeur = carteES->ReadAnalogChannel(1);
 	const float tension = static_cast<float>(valeur) * 5.0 / 255.0; // permet de convertir la valeur (en long) en tension (en float), calcule a verif je suis pas sur
     //const float temperature = ;
     qDebug() << "Canal analogique : " << valeur << " soit : " << tension << "V";

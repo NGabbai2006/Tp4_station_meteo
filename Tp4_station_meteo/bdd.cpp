@@ -1,13 +1,37 @@
 #include "bdd.h"
 #include <iostream>
+
+QMap<QString, QString> readENV() {
+	QFile fichier(".env");
+	QMap<QString, QString> config;
+	if (!fichier.open(QIODevice::ReadOnly | QIODevice::Text)) {
+		qDebug() << "Impossible d'ouvrir le fichier de config";
+		return config;
+	}
+
+	QTextStream flux(&fichier);
+
+	while (!flux.atEnd()) {
+		QString ligne = flux.readLine().trimmed();
+		if (ligne.isEmpty() || ligne.startsWith('#'))
+			continue;
+		QStringList parties = ligne.split('=');
+		if (parties.size() == 2)
+			config[parties[0].trimmed()] = parties[1].trimmed();
+	}
+	fichier.close();
+
+	return config;
+}
+
 bdd::bdd()
 {
 	db = QSqlDatabase::addDatabase("QMYSQL");
-	//std::getenv();
-	db.setHostName("");
-	db.setUserName("");
-	db.setPassword("");
-	db.setDatabaseName("");
+	QMap<QString, QString> config = readENV();
+	db.setHostName(config["BDDIP"]);
+	db.setUserName(config["BDDUSER"]);
+	db.setPassword(config["BDDPASSWORD"]);
+	db.setDatabaseName(config["BDDTABLE"]);
 	if (db.open()) {
 		qDebug() << "connection réussi";
 		return;

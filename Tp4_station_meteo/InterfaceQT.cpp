@@ -23,7 +23,7 @@ void InterfaceQT::OnBoutonAcquisitionClicked()
     int adr = ui.lineEdit_valeur->text().toInt();
 	const long adresse = static_cast<long>(adr);
     if (adresse < 0 || adresse > 3) {
-        ui.label_infoConnexion->setText("Adresse invalide (0 à 3)");
+        ui.label_infoConnexion->setText("Adresse invalide (0 ï¿½ 3)");
         return;
     }
 
@@ -32,14 +32,14 @@ void InterfaceQT::OnBoutonAcquisitionClicked()
         return;
     }
 
-    ui.label_infoConnexion->setText("Station connectée");
+    ui.label_infoConnexion->setText("Station connectï¿½e");
 	verifbouton = true;
     meteo.lancerAcquisition();
 }
 
 void InterfaceQT::OnacquisitionEnCours(long valeurBrute, float tension)
 {
-	const QString texte = "Valeur brute : " + QString::number(valeurBrute) + " Tension : " + QString::number(tension) + " V  Temperature : " + QString::number(1) + " °C"; // a remplacer par la temperature
+	const QString texte = "Valeur brute : " + QString::number(valeurBrute) + " Tension : " + QString::number(tension) + " V  Temperature : " + QString::number(1) + " ï¿½C"; // a remplacer par la temperature
 	ui.plainTextEdit_donnee->appendPlainText(texte);
 }
 

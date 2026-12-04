@@ -2,6 +2,9 @@
 #include "qsqldatabase.h"
 #include <QSqlQuery>
 #include <qdebug.h>
+#include <QFile>
+#include <QIODevice>
+
 class bdd {
 
 public : 
