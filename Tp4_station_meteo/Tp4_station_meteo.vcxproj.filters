@@ -64,6 +64,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include=".env1" />
+    <None Include=".env" />
   </ItemGroup>
 </Project>

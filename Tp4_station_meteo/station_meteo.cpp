@@ -1,3 +1,13 @@
+//*********************************************************************************************
+//* Programme :  station_meteo.cpp                                               Date : 27/11/2026
+//*--------------------------------------------------------------------------------------------
+//* Dernière mise à jour : 04/12/2026
+//*
+//* Programmeurs : Noah Gabbai , Valentin Sturm--Mailliez, (Teddy Becquet)       Classe : CIEL2
+//*--------------------------------------------------------------------------------------------
+//* But : récupere les valeurs envoyé par la station et les convertions en temperature 
+//* Programmes associés : "station_meteo.h"
+//*********************************************************************************************
 #include "station_meteo.h"
 
 //---------------------------------------------------------------------------------------------
@@ -57,7 +67,7 @@ bool station_meteo::LancerPort(long adresse) {
 }
 
 //---------------------------------------------------------------------------------------------
-//* Fonction qui permet de lancer l'acquisition 
+//* Fonction qui permet de lancer l'acquisition et les timers
 //* Paramètres :
 //*  - aucun
 //*
@@ -68,7 +78,7 @@ void station_meteo::lancerAcquisition() {
         qDebug() << "La connexion doit être ouverte";
         return;
     }
-    timerMesure->start(5000); // 5 secondes
+    timerMesure->start(5000); // tout les 5 secondes on appele lirecapteur 
     timer->start(300000); // 5 minutes
 }
 
@@ -84,11 +94,19 @@ void station_meteo::StopAcquisition() {
     emit aquisitionFini();
 }
 
+
+//---------------------------------------------------------------------------------------------
+//* Fonction qui permet de lire les valeurs recu et de les convertir pour ensuite envoyé un signal a qt et les données a la bdd.
+//* Paramètres :
+//*  - aucun
+//*
+//* Valeur de retour : aucune
+//---------------------------------------------------------------------------------------------
 void station_meteo::lireCapteur() {
     const long valeur = carteES->ReadAnalogChannel(1);
     const float tension = static_cast<float>(valeur) * 5.0 / 255.0; // permet de convertir la valeur (en long) en tension (en float), calcule a verif je suis pas sur
     const float temperature = tension*18-30;
     qDebug() << "Canal analogique : " << valeur << " soit : " << tension << "V";
     emit tensionMesuree(valeur, tension, temperature);
-    //BDD.OnReceiveData(temperature);
+    BDD.OnReceiveData(temperature);
 }

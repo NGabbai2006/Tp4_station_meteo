@@ -1,5 +1,22 @@
+//*********************************************************************************************
+//* Programme :  InterfaceQT.cpp                                               Date : 27/11/2026
+//*--------------------------------------------------------------------------------------------
+//* Dernière mise à jour : 04/12/2026
+//*
+//* Programmeurs : Noah Gabbai , Valentin Sturm--Mailliez, (Teddy Becquet)       Classe : CIEL2
+//*--------------------------------------------------------------------------------------------
+//* But : gérer et afficher l'interface
+//* Programmes associés : "InterfaceQT.h"
+//*********************************************************************************************
 #include "InterfaceQT.h"
 
+//---------------------------------------------------------------------------------------------
+//* Construteur de la classe  
+//* Paramètres :
+//*  - aucun
+//*
+//* Valeur de retour : aucune
+//---------------------------------------------------------------------------------------------
 InterfaceQT::InterfaceQT(QWidget *parent)
     : QMainWindow(parent), meteo()
 {
@@ -9,11 +26,25 @@ InterfaceQT::InterfaceQT(QWidget *parent)
 	verifbouton = false;
 }
 
+//---------------------------------------------------------------------------------------------
+//* Destructeur de la classe
+//* Paramètres :
+//*  - aucun
+//*
+//* Valeur de retour : aucune
+//---------------------------------------------------------------------------------------------
 InterfaceQT::~InterfaceQT()
 {
 
 }
 
+//---------------------------------------------------------------------------------------------
+//* Fonction qui permet de lancer l'aquisition quand le bouton est cliqué
+//* Paramètres :
+//*  - aucun
+//*
+//* Valeur de retour : aucune
+//---------------------------------------------------------------------------------------------
 void InterfaceQT::OnBoutonAcquisitionClicked()
 {
 	if (verifbouton) {
@@ -37,12 +68,26 @@ void InterfaceQT::OnBoutonAcquisitionClicked()
     meteo.lancerAcquisition();
 }
 
+//---------------------------------------------------------------------------------------------
+//* Fonction qui permet affiche les données recu par le capteur
+//* Paramètres :
+//*  - long valeurBrute , float tension , float temperature
+//*
+//* Valeur de retour : aucune
+//---------------------------------------------------------------------------------------------
 void InterfaceQT::OnacquisitionEnCours(long valeurBrute, float tension, float temperature)
 {
-	const QString texte = "Valeur brute : " + QString::number(valeurBrute) + " Tension : " + QString::number(tension) + " V  Temperature : " + QString::number(temperature) + "°C";
+	const QString texte = "Valeur brute : " + QString::number(valeurBrute) + "  Tension : " + QString::number(tension) + " V  Temperature : " + QString::number(temperature) + "°C";
 	ui.plainTextEdit_donnee->appendPlainText(texte);
 }
 
+//---------------------------------------------------------------------------------------------
+//* Fonction qui dit que l'acquisiti est fini
+//* Paramètres :
+//*  - aucun
+//*
+//* Valeur de retour : aucune
+//---------------------------------------------------------------------------------------------
 void InterfaceQT::OnacquisitionFini()
 {
 	ui.plainTextEdit_donnee->appendPlainText("================Acquisition terminee.=======================");
