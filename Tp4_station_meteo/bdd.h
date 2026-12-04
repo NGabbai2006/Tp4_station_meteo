@@ -7,12 +7,11 @@
 
 class bdd {
 
-public : 
+public:
 	bdd();
 	~bdd();
 	void OnReceiveData(float valeur);
 
-private : 
+private:
 	QSqlDatabase db;
 };
-

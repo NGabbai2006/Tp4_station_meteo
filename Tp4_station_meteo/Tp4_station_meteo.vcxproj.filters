@@ -37,30 +37,33 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\..\Desktop\Tp4_station_meteo\Tp4_station_meteo\main.cpp">
+    <ClCompile Include="station_meteo.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\Desktop\Tp4_station_meteo\Tp4_station_meteo\K8055Adapter.cpp">
+    <ClCompile Include="bdd.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\Desktop\Tp4_station_meteo\Tp4_station_meteo\station_meteo.cpp">
+    <ClCompile Include="K8055Adapter.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\Desktop\Tp4_station_meteo\Tp4_station_meteo\bdd.cpp">
+    <ClCompile Include="main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="..\..\..\Desktop\Tp4_station_meteo\Tp4_station_meteo\station_meteo.h">
+    <QtMoc Include="station_meteo.h">
       <Filter>Header Files</Filter>
     </QtMoc>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\..\Desktop\Tp4_station_meteo\Tp4_station_meteo\K8055Adapter.h">
+    <ClInclude Include="bdd.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\Desktop\Tp4_station_meteo\Tp4_station_meteo\bdd.h">
+    <ClInclude Include="K8055Adapter.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include=".env1" />
   </ItemGroup>
 </Project>

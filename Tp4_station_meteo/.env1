@@ -1,0 +1,7 @@
+BDDPASSWORD = qtMeteo2006.
+
+BDDUSER = qtMeteo
+
+BDDTABLE= StationMeteo
+
+BDDIP= 172.29.18.199

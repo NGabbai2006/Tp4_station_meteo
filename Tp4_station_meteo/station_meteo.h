@@ -26,6 +26,6 @@ private:
 	K8055Adapter* carteES = K8055Adapter::getInstance();;
 
 signals:
-	void tensionMesuree(long valeurBrute, float tension);
+	void tensionMesuree(long , float ,float);
 	void aquisitionFini();
 };

@@ -92,21 +92,24 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="bdd.cpp" />
+    <ClCompile Include="K8055Adapter.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="station_meteo.cpp" />
     <QtRcc Include="InterfaceQT.qrc" />
     <QtUic Include="InterfaceQT.ui" />
     <QtMoc Include="InterfaceQT.h" />
-    <ClCompile Include="..\..\..\Desktop\Tp4_station_meteo\Tp4_station_meteo\bdd.cpp" />
-    <ClCompile Include="..\..\..\Desktop\Tp4_station_meteo\Tp4_station_meteo\K8055Adapter.cpp" />
-    <ClCompile Include="..\..\..\Desktop\Tp4_station_meteo\Tp4_station_meteo\main.cpp" />
-    <ClCompile Include="..\..\..\Desktop\Tp4_station_meteo\Tp4_station_meteo\station_meteo.cpp" />
     <ClCompile Include="InterfaceQT.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="..\..\..\Desktop\Tp4_station_meteo\Tp4_station_meteo\station_meteo.h" />
+    <QtMoc Include="station_meteo.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\..\Desktop\Tp4_station_meteo\Tp4_station_meteo\bdd.h" />
-    <ClInclude Include="..\..\..\Desktop\Tp4_station_meteo\Tp4_station_meteo\K8055Adapter.h" />
+    <ClInclude Include="bdd.h" />
+    <ClInclude Include="K8055Adapter.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include=".env1" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">

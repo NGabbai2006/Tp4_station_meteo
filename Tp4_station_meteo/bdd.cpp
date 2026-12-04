@@ -1,11 +1,11 @@
 #include "bdd.h"
 #include <iostream>
-
+#include <QDir>
 QMap<QString, QString> readENV() {
-	QFile fichier(".env");
+	QFile fichier(".env1");
 	QMap<QString, QString> config;
 	if (!fichier.open(QIODevice::ReadOnly | QIODevice::Text)) {
-		qDebug() << "Impossible d'ouvrir le fichier de config";
+		qDebug() << "impossible d'ouvrir le fichier";
 		return config;
 	}
 
@@ -15,18 +15,18 @@ QMap<QString, QString> readENV() {
 		QString ligne = flux.readLine().trimmed();
 		if (ligne.isEmpty() || ligne.startsWith('#'))
 			continue;
+		qDebug() << flux.readLine();
 		QStringList parties = ligne.split('=');
 		if (parties.size() == 2)
 			config[parties[0].trimmed()] = parties[1].trimmed();
 	}
 	fichier.close();
-
 	return config;
 }
 
 bdd::bdd()
 {
-	db = QSqlDatabase::addDatabase("QMYSQL");
+	db = QSqlDatabase::addDatabase("QODBC");
 	QMap<QString, QString> config = readENV();
 	db.setHostName(config["BDDIP"]);
 	db.setUserName(config["BDDUSER"]);

@@ -14,7 +14,7 @@ public:
 
 private slots:
     void OnBoutonAcquisitionClicked();
-    void OnacquisitionEnCours(long valeurBrute, float tension);
+    void OnacquisitionEnCours(long , float , float);
     void OnacquisitionFini();
 
 private:

@@ -45,13 +45,13 @@ bool station_meteo::LancerPort(long adresse) {
         return true;
     }
     long resultat = carteES->OpenDevice(adresse);
-	if (resultat < 0) {
-		qDebug() << "Erreur , l'adresse : " << adresse;
+    if (resultat < 0) {
+        qDebug() << "Erreur , l'adresse : " << adresse;
         OpenSM = false;
-	}
+    }
     else {
-		qDebug() << "ouvert, adresse :" << adresse;
-		OpenSM = true;
+        qDebug() << "ouvert, adresse :" << adresse;
+        OpenSM = true;
     }
     return OpenSM;
 }
@@ -68,8 +68,8 @@ void station_meteo::lancerAcquisition() {
         qDebug() << "La connexion doit être ouverte";
         return;
     }
-	timerMesure->start(5000); // 5 secondes
-	timer->start(300000); // 5 minutes
+    timerMesure->start(5000); // 5 secondes
+    timer->start(300000); // 5 minutes
 }
 
 //---------------------------------------------------------------------------------------------
@@ -86,9 +86,9 @@ void station_meteo::StopAcquisition() {
 
 void station_meteo::lireCapteur() {
     const long valeur = carteES->ReadAnalogChannel(1);
-	const float tension = static_cast<float>(valeur) * 5.0 / 255.0; // permet de convertir la valeur (en long) en tension (en float), calcule a verif je suis pas sur
-    //const float temperature = ;
+    const float tension = static_cast<float>(valeur) * 5.0 / 255.0; // permet de convertir la valeur (en long) en tension (en float), calcule a verif je suis pas sur
+    const float temperature = tension*18-30;
     qDebug() << "Canal analogique : " << valeur << " soit : " << tension << "V";
-    emit tensionMesuree(valeur, tension);
+    emit tensionMesuree(valeur, tension, temperature);
     //BDD.OnReceiveData(temperature);
 }
