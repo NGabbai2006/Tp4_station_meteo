@@ -7,7 +7,7 @@ class bdd {
 public : 
 	bdd();
 	~bdd();
-	void OnReceiveData(int valeur);
+	void OnReceiveData(float valeur);
 
 private : 
 	QSqlDatabase db;

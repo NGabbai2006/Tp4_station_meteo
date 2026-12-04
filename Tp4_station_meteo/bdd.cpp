@@ -22,7 +22,7 @@ bdd::~bdd() {
 	db.close();
 }
 
-void bdd::OnReceiveData(int valeur) {
+void bdd::OnReceiveData(float valeur) {
 
 	QSqlQuery query;
 	query.prepare("INSERT INTO Temperature (temperatureEnC) VALUES (:temp)");

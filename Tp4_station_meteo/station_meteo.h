@@ -11,18 +11,20 @@ class station_meteo : public QObject
 public:
 	station_meteo(QObject* parent = nullptr);
 	~station_meteo();
-	bool LancerPort();
-	void onOpenDevice();
-	// aquisition 
+	bool LancerPort(long adresse = 0);
 	void lancerAcquisition();
 	void StopAcquisition();
 
+private slots:
+	void lireCapteur();
 
 private:
-	QTimer* timer; // timer pour l'acquisition
+	QTimer* timer;
+	QTimer* timerMesure;
+	bool OpenSM = false;
+	bdd BDD;
 
 signals:
-	void readyRead();
+	void tensionMesuree(long valeurBrute, float tension);
 	void aquisitionFini();
-
 };

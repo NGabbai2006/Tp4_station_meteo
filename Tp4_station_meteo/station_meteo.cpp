@@ -1,7 +1,5 @@
 #include "station_meteo.h"
 
-
-
 //---------------------------------------------------------------------------------------------
 //* Constructeur : station_meteo, permet d'initialiser les variables et de connecter les signaux et slots
 //* Paramètres :
@@ -9,10 +7,13 @@
 //*
 //* Valeur de retour : aucune
 //---------------------------------------------------------------------------------------------
-station_meteo::station_meteo(QObject* parent) : QObject(parent) {
-    timer = new QTimer();
-    timer->setSingleShot(true); // permet que le timer se lance une fois et donc a chaque fois que l'on lance l'acquisition il se relance
+station_meteo::station_meteo(QObject* parent) : QObject(parent), BDD() {
+    timer = new QTimer(this);
+    timer->setSingleShot(true);
     QObject::connect(timer, &QTimer::timeout, this, &station_meteo::StopAcquisition);
+
+    timerMesure = new QTimer(this);
+    QObject::connect(timerMesure, &QTimer::timeout, this, &station_meteo::lireCapteur);
 }
 
 //---------------------------------------------------------------------------------------------
@@ -23,27 +24,34 @@ station_meteo::station_meteo(QObject* parent) : QObject(parent) {
 //* Valeur de retour : aucun
 //---------------------------------------------------------------------------------------------
 station_meteo::~station_meteo() {
-    QObject::disconnect(timer, &QTimer::timeout, this, &station_meteo::StopAcquisition);
-	CloseDevice(); // ferme le port de communication avec la carte K8055D
+    timer->stop();
+    timerMesure->stop();
+    if (OpenSM) {
+        CloseDevice();
+    }
 }
 
 //---------------------------------------------------------------------------------------------
-//* Fonction qui permet 
+//* Fonction qui permet lancer la connexion avec la sation meteo 
 //* Paramètres :
-//*  - aucun
+//*  - long adresse : l'adresse de la station meteo (par defaut 0)
 //*
-//* Valeur de retour : bool : true si le port est ouvert, false sinon
+//* Valeur de retour : bool : true si la connexion est ouverte, false sinon
 //---------------------------------------------------------------------------------------------
-bool station_meteo::LancerPort() { 
-	OpenDevice(0); // ouvre le port de communication avec la carte K8055D , a modifier quand on aura la carte 
-    if (1)
-    {
+bool station_meteo::LancerPort(long adresse) {
+    if (OpenSM) {
         return true;
     }
-    else
-    {
-        return false;
+    long resultat = OpenDevice(adresse);
+	if (resultat < 0) {
+		qDebug() << "Erreur , l'adresse : " << adresse;
+        OpenSM = false;
+	}
+    else {
+		qDebug() << "ouvert, adresse :" << adresse;
+		OpenSM = true;
     }
+    return OpenSM;
 }
 
 //---------------------------------------------------------------------------------------------
@@ -54,10 +62,12 @@ bool station_meteo::LancerPort() {
 //* Valeur de retour : aucune
 //---------------------------------------------------------------------------------------------
 void station_meteo::lancerAcquisition() {
-    if ("pas ouvert") {
+    if (!OpenSM) {
+        qDebug() << "La connexion doit être ouverte";
         return;
     }
-    timer->start(300000); // Démarre le timer pour 5 minutes
+	timerMesure->start(5000); // 5 secondes
+	timer->start(300000); // 5 minutes
 }
 
 //---------------------------------------------------------------------------------------------
@@ -68,16 +78,15 @@ void station_meteo::lancerAcquisition() {
 //* Valeur de retour : aucune
 //---------------------------------------------------------------------------------------------
 void station_meteo::StopAcquisition() {
-    emit aquisitionFini(); // signal pour dire que l'acquisition est fini
+    timerMesure->stop();
+    emit aquisitionFini();
 }
 
-//---------------------------------------------------------------------------------------------
-//* Fonction qui 
-//* Paramètres :
-//*  - aucun
-//*
-//* Valeur de retour : aucune
-//---------------------------------------------------------------------------------------------
-void station_meteo::onOpenDevice() {
-
+void station_meteo::lireCapteur() {
+    const long valeur = ReadAnalogChannel(1);
+	const float tension = static_cast<float>(valeur) * 5.0 / 255.0; // permet de convertir la valeur (en long) en tension (en float), calcule a verif je suis pas sur
+    //const float temperature = ;
+    qDebug() << "Canal analogique : " << valeur << " soit : " << tension << "V";
+    emit tensionMesuree(valeur, tension);
+    //BDD.OnReceiveData(temperature);
 }

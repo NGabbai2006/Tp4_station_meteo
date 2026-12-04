@@ -12,7 +12,14 @@ public:
     InterfaceQT(QWidget *parent = nullptr);
     ~InterfaceQT();
 
+private slots:
+    void OnBoutonAcquisitionClicked();
+    void OnacquisitionEnCours(long valeurBrute, float tension);
+    void OnacquisitionFini();
+
 private:
     Ui::InterfaceQTClass ui;
+    station_meteo meteo;
+    bool verifbouton;
 };
 
